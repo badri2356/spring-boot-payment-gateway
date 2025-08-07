@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  paymentgateway-app:
+    image: openjdk:17-jdk-slim
+    container_name: paymentgateway-app
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_APPLICATION_NAME=spring-boot-paymentgateway
+      - SPRING_DATA_MONGODB_URI=mongodb://mongodb:27017/paymentgateway
+      - SPRING_AUTOCONFIGURE_EXCLUDE=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - RAZORPAY_KEY_ID=rzp_test_bQNGzZBxQ4tU60
+      - RAZORPAY_SECRET_KEY=NlieOHnwDsbFp8jYqkMRVrR2
+    volumes:
+      - ./target/paymentgateway.jar:/app/paymentgateway.jar
+    working_dir: /app
+    command: ["java", "-jar", "paymentgateway.jar"]
+    depends_on:
+      - mongodb
+
+  mongodb:
+    image: mongo:6.0
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
+
+networks:
+  app-network:

@@ -1,0 +1,9 @@
+FROM openjdk:17
+
+WORKDIR /app
+
+COPY . /app
+
+ENTRYPOINT ["java", "-jar", "/app/spring-boot-paymentgateway.jar", "--spring.data.mongodb.uri=mongodb://host.docker.internal:27017/paymentgateway"]
+
+EXPOSE 8080
